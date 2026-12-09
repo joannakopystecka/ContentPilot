@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContentPilot | AI Content Optimizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="logo">✦ ContentPilot</div>
+      <span class="header-label">INTERACTIVE DEMO</span>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <span class="eyebrow">SMARTER CONTENT. BETTER RESULTS.</span>
+        <h1>Optimize your content<br />with AI.</h1>
+        <p>
+          Analyze your website content and discover opportunities to improve
+          quality, readability and SEO.
+        </p>
+      </section>
+
+      <div class="notice">
+        <strong>Demo mode:</strong>
+        This version uses illustrative sample data. No live AI analysis or
+        website crawl is performed.
+      </div>
+
+      <section class="form-card">
+        <h2>Analyze your content</h2>
+        <p class="description">
+          Enter your website content and target keyword below.
+        </p>
+
+        <form id="content-form">
+          <label for="keyword">Target keyword</label>
+          <input
+            type="text"
+            id="keyword"
+            value="digital marketing strategy"
+            placeholder="e.g. digital marketing"
+          />
+
+          <label for="content">Website content</label>
+          <textarea
+            id="content"
+            rows="10"
+            placeholder="Paste your website content here..."
+            required
+          >
+A digital marketing strategy helps businesses reach their target audience, improve online visibility and create valuable content. A successful strategy combines SEO, content marketing and performance measurement.</textarea
+          >
+
+          <button type="submit" id="analyze-btn">Show sample analysis →</button>
+        </form>
+      </section>
+      <div id="analysis-results" class="results hidden">
+        <div class="report-header">
+          <div>
+            <p class="eyebrow">CONTENTPILOT REPORT</p>
+            <h2>Content analysis</h2>
+          </div>
+          <span class="status-badge">Sample analysis</span>
+        </div>
+
+        <section class="summary-section">
+          <h3>Executive summary</h3>
+          <div id="analysis-details"></div>
+        </section>
+
+        <section>
+          <h3>Performance overview</h3>
+          <div id="scores" class="scores"></div>
+        </section>
+      </div>
+
+      <section class="crawl-upload-section">
+        <h2>Technical SEO Audit</h2>
+        <p>Explore an example of a Screaming Frog CSV crawl report.</p>
+
+        <button type="button" id="crawl-btn">Show sample crawl report →</button>
+
+        <div id="crawl-results" class="hidden"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>ContentPilot · AI-powered content optimization</p>
+      <p>Portfolio project | Interactive demo</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
