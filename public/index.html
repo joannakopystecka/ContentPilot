@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Content Optimizer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">✦ ContentPilot</div>
+      <span class="header-label">AI CONTENT OPTIMIZER</span>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <span class="eyebrow">SMARTER CONTENT. BETTER RESULTS.</span>
+        <h1>Optimize your content<br />with AI.</h1>
+        <p>
+          Analyze your website content and discover opportunities to improve
+          quality, readability and SEO.
+        </p>
+      </section>
+
+      <section class="form-card">
+        <h2>Analyze your content</h2>
+        <p class="description">
+          Enter your website content and target keyword below.
+        </p>
+
+        <form id="content-form">
+          <label for="keyword">Target keyword</label>
+          <input
+            type="text"
+            id="keyword"
+            placeholder="e.g. digital marketing"
+          />
+
+          <label for="content">Website content</label>
+          <textarea
+            id="content"
+            rows="10"
+            placeholder="Paste your website content here..."
+            required
+          ></textarea>
+
+          <button type="submit" id="analyze-btn">Analyze content →</button>
+        </form>
+      </section>
+      <section class="crawl-upload-section">
+        <h2>Technical SEO Audit</h2>
+        <p>Upload a Screaming Frog CSV export to analyze your website crawl.</p>
+
+        <form id="crawl-form">
+          <label for="crawl-file">Screaming Frog CSV report</label>
+
+          <input type="file" id="crawl-file" accept=".csv,text/csv" required />
+
+          <button type="submit" id="crawl-btn">Analyze crawl report →</button>
+        </form>
+
+        <div id="crawl-results" class="hidden"></div>
+      </section>
+
+      <div id="results" class="hidden">
+        <div class="report-header">
+          <div>
+            <p class="eyebrow">CONTENTPILOT REPORT</p>
+            <h2>Content analysis</h2>
+          </div>
+          <span class="status-badge">Analysis complete</span>
+        </div>
+
+        <section class="summary-section">
+          <h3>Executive summary</h3>
+          <p id="summary"></p>
+        </section>
+
+        <section>
+          <h3>Performance overview</h3>
+          <div class="score-grid">
+            <div class="score-card">
+              <span>Content quality</span>
+              <strong id="content-score">--</strong>
+              <p id="content-reason"></p>
+            </div>
+
+            <div class="score-card">
+              <span>SEO</span>
+              <strong id="seo-score">--</strong>
+              <p id="seo-reason"></p>
+            </div>
+
+            <div class="score-card">
+              <span>AI Search</span>
+              <strong id="ai-score">--</strong>
+              <p id="ai-reason"></p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Content strengths</h3>
+          <ul id="strengths"></ul>
+        </section>
+
+        <section>
+          <h3>Priority action plan</h3>
+          <div id="priorities"></div>
+        </section>
+
+        <section>
+          <h3>SEO recommendations</h3>
+          <div id="seo-recommendations"></div>
+        </section>
+
+        <section>
+          <h3>AI Search recommendations</h3>
+          <div id="ai-recommendations"></div>
+        </section>
+
+        <section>
+          <h3>Suggested meta title</h3>
+          <div class="suggestion-box" id="meta-title"></div>
+
+          <h3>Suggested meta description</h3>
+          <div class="suggestion-box" id="meta-description"></div>
+        </section>
+
+        <section>
+          <h3>Suggested FAQ</h3>
+          <ul id="faq"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>ContentPilot · AI-powered content optimization</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

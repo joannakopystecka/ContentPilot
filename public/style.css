@@ -1,0 +1,414 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f8fc;
+  color: #20243a;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 8%;
+  background: white;
+  border-bottom: 1px solid #e8eaf1;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: #5546d9;
+}
+
+.header-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #777b91;
+}
+
+.container {
+  max-width: 850px;
+  margin: 75px auto;
+  padding: 0 24px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  color: #6554dc;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: 46px;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.intro p {
+  color: #777b91;
+  line-height: 1.7;
+  max-width: 540px;
+  margin: auto;
+}
+
+.form-card,
+.results {
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 8px 35px rgba(30, 35, 70, 0.06);
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #85899c;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 22px 0 9px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #e0e2ec;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+}
+
+textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #c9c2ff;
+  border-color: #6554dc;
+}
+
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  background: #5546d9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4435c4;
+}
+
+.results {
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9295a6;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 34px;
+  }
+
+  .form-card,
+  .results {
+    padding: 22px;
+  }
+
+  .header {
+    padding: 20px;
+  }
+
+  .header-label {
+    font-size: 9px;
+  }
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.status-badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#results section {
+  margin-top: 28px;
+}
+
+#results h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.score-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.score-card span {
+  display: block;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.score-card strong {
+  display: block;
+  font-size: 30px;
+  margin: 10px 0;
+  color: #0f172a;
+}
+
+.score-card p {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.summary-section {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.suggestion-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 16px;
+  border-radius: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.recommendation-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.recommendation-card p {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.priority-high {
+  color: #b91c1c;
+}
+
+.priority-medium {
+  color: #b45309;
+}
+
+.priority-low {
+  color: #15803d;
+}
+
+@media (max-width: 650px) {
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.crawl-upload-section {
+  margin-top: 40px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.crawl-upload-section h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.crawl-upload-section > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+#crawl-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#crawl-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#crawl-file {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+#crawl-btn {
+  align-self: flex-start;
+}
+
+#crawl-results {
+  margin-top: 28px;
+}
+
+#crawl-results h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+#crawl-results h4 {
+  font-size: 16px;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
+#crawl-results > p {
+  display: inline-block;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 4px;
+  font-size: 13px;
+}
+
+#crawl-results ul {
+  padding-left: 22px;
+}
+
+#crawl-results li {
+  margin-bottom: 8px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+  .crawl-upload-section {
+    padding: 16px;
+  }
+
+  #crawl-btn {
+    width: 100%;
+  }
+
+  #crawl-results > p {
+    display: block;
+  }
+}
+
+.ai-insights-section {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.ai-insights-section h3 {
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.ai-insights-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.ai-insights-section .recommendation-card {
+  background: #ffffff;
+  margin-bottom: 14px;
+}
+
+.ai-insights-section .recommendation-card h4 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.ai-insights-section .recommendation-card p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ai-insights-section .priority-high {
+  font-weight: 700;
+}
+
+.ai-insights-section .priority-medium {
+  font-weight: 700;
+}
+
+.ai-insights-section .priority-low {
+  font-weight: 700;
+}
