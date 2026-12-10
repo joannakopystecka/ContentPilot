@@ -4,9 +4,9 @@
 
 🚀 **[Try the Live Application](https://contentpilot-qlr4.onrender.com/)**
 
-🖥️ **[View GitHub Pages Demo](https://joannakopystecka.github.io/ContentPilot/)**
+🖥️ **[View GitHub Pages Demo](https://joannalubnau.github.io/ContentPilot/)**
 
-📂 **[Source Code](https://github.com/joannakopystecka/ContentPilot)**
+📂 **[Source Code](https://github.com/joannalubnau/ContentPilot)**
 
 ---
 
@@ -126,7 +126,7 @@ ContentPilot/
 Clone the repository:
 
 ```bash
-git clone (https://github.com/joannakopystecka/ContentPilot)
+git clone (https://github.com/joannalubnau/ContentPilot)
 ```
 
 Navigate to the project directory:
@@ -208,7 +208,7 @@ The deployed application includes the Express backend, Google Gemini API integra
 
 The GitHub Pages version demonstrates the interface and main workflows using illustrative sample data. It does not perform live AI analysis or process uploaded crawl reports through the backend.
 
-(https://joannakopystecka.github.io/ContentPilot/)
+(https://joannalubnau.github.io/ContentPilot/)
 
 ---
 
