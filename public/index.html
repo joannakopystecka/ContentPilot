@@ -47,21 +47,6 @@
           <button type="submit" id="analyze-btn">Analyze content →</button>
         </form>
       </section>
-      <section class="crawl-upload-section">
-        <h2>Technical SEO Audit</h2>
-        <p>Upload a Screaming Frog CSV export to analyze your website crawl.</p>
-
-        <form id="crawl-form">
-          <label for="crawl-file">Screaming Frog CSV report</label>
-
-          <input type="file" id="crawl-file" accept=".csv,text/csv" required />
-
-          <button type="submit" id="crawl-btn">Analyze crawl report →</button>
-        </form>
-
-        <div id="crawl-results" class="hidden"></div>
-      </section>
-
       <div id="results" class="hidden">
         <div class="report-header">
           <div>
@@ -132,6 +117,20 @@
           <ul id="faq"></ul>
         </section>
       </div>
+      <section class="crawl-upload-section">
+        <h2>Technical SEO Audit</h2>
+        <p>Upload a Screaming Frog CSV export to analyze your website crawl.</p>
+
+        <form id="crawl-form">
+          <label for="crawl-file">Screaming Frog CSV report</label>
+
+          <input type="file" id="crawl-file" accept=".csv,text/csv" required />
+
+          <button type="submit" id="crawl-btn">Analyze crawl report →</button>
+        </form>
+
+        <div id="crawl-results" class="hidden"></div>
+      </section>
     </main>
 
     <footer>
