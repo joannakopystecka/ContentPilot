@@ -1,12 +1,36 @@
 require("dotenv").config();
 const multer = require("multer");
 const { parse } = require("csv-parse/sync");
+const { rateLimit } = require("express-rate-limit");
+const helmet = require("helmet");
 
 const express = require("express");
 const { GoogleGenAI } = require("@google/genai");
 const path = require("path");
 
 const app = express();
+app.use(helmet());
+app.set("trust proxy", 1);
+
+const contentAnalysisLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    error: "Too many analysis requests. Please try again in 15 minutes.",
+  },
+});
+
+const crawlAnalysisLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    error: "Too many crawl reports. Please try again in 15 minutes.",
+  },
+});
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -21,6 +45,11 @@ const upload = multer({
     }
   },
 });
+
+if (!process.env.GEMINI_API_KEY) {
+  console.error("Missing GEMINI_API_KEY environment variable.");
+  process.exit(1);
+}
 
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -73,125 +102,155 @@ Rules:
   return JSON.parse(response.text);
 }
 
-app.post("/api/crawl-report", upload.single("file"), async (req, res) => {
-  try {
-    if (!req.file) {
-      return res.status(400).json({
-        error: "Please upload a CSV file.",
-      });
-    }
-
-    const csvText = req.file.buffer.toString("utf8");
-
-    const rows = parse(csvText, {
-      columns: true,
-      bom: true,
-      skip_empty_lines: true,
-      trim: true,
-    });
-
-    if (rows.length === 0) {
-      return res.status(400).json({
-        error: "The CSV file is empty.",
-      });
-    }
-
-    const requiredColumns = [
-      "Address",
-      "Content Type",
-      "Status Code",
-      "Indexability",
-      "Title 1",
-      "Meta Description 1",
-      "H1-1",
-    ];
-
-    const missingColumns = requiredColumns.filter(
-      (column) => !Object.prototype.hasOwnProperty.call(rows[0], column),
-    );
-
-    if (missingColumns.length > 0) {
-      return res.status(400).json({
-        error: "Missing columns: " + missingColumns.join(", "),
-      });
-    }
-
-    const htmlRows = rows.filter((row) =>
-      (row["Content Type"] || "").toLowerCase().includes("text/html"),
-    );
-
-    const indexableRows = htmlRows.filter(
-      (row) => row["Indexability"] === "Indexable",
-    );
-
-    const missingMeta = indexableRows.filter(
-      (row) => !row["Meta Description 1"],
-    );
-
-    const missingH1 = indexableRows.filter((row) => !row["H1-1"]);
-
-    const titleGroups = {};
-
-    indexableRows.forEach((row) => {
-      const title = (row["Title 1"] || "").trim();
-
-      if (title) {
-        const key = title.toLowerCase();
-        titleGroups[key] ??= [];
-        titleGroups[key].push(row);
+app.post(
+  "/api/crawl-report",
+  crawlAnalysisLimiter,
+  (req, res, next) => {
+    upload.single("file")(req, res, (err) => {
+      if (err) {
+        return res.status(400).json({
+          error: "Invalid file. Please upload a CSV file smaller than 5 MB.",
+        });
       }
+
+      next();
     });
+  },
+  async (req, res) => {
+    try {
+      if (!req.file) {
+        return res.status(400).json({
+          error: "Please upload a CSV file.",
+        });
+      }
 
-    const duplicateTitleGroups = Object.values(titleGroups).filter(
-      (group) => group.length > 1,
-    );
+      const csvText = req.file.buffer.toString("utf8");
 
-    const duplicateTitleUrls = duplicateTitleGroups.flat();
+      const rows = parse(csvText, {
+        columns: true,
+        bom: true,
+        skip_empty_lines: true,
+        trim: true,
+        to: 10001,
+      });
 
-    const status404 = htmlRows.filter(
-      (row) => Number(row["Status Code"]) === 404,
-    );
+      if (rows.length > 10000) {
+        return res.status(400).json({
+          error: "CSV file exceeds the maximum limit of 10,000 rows.",
+        });
+      }
 
-    const redirects = htmlRows.filter((row) =>
-      [301, 302, 307, 308].includes(Number(row["Status Code"])),
-    );
+      if (rows.length === 0) {
+        return res.status(400).json({
+          error: "The CSV file is empty.",
+        });
+      }
 
-    const stats = {
-      totalUrls: htmlRows.length,
-      indexableUrls: indexableRows.length,
-      missingMetaCount: missingMeta.length,
-      missingH1Count: missingH1.length,
-      duplicateTitleCount: duplicateTitleUrls.length,
-      duplicateTitleGroups: duplicateTitleGroups.length,
-      notFoundCount: status404.length,
-      redirectCount: redirects.length,
-    };
+      const requiredColumns = [
+        "Address",
+        "Content Type",
+        "Status Code",
+        "Indexability",
+        "Title 1",
+        "Meta Description 1",
+        "H1-1",
+      ];
 
-    const insights = await generateCrawlInsights(stats);
+      const missingColumns = requiredColumns.filter(
+        (column) => !Object.prototype.hasOwnProperty.call(rows[0], column),
+      );
 
-    res.json({
-      stats,
-      issues: {
-        missingMeta: missingMeta.slice(0, 20).map((row) => row["Address"]),
-        missingH1: missingH1.slice(0, 20).map((row) => row["Address"]),
-        duplicateTitles: duplicateTitleUrls.slice(0, 20).map((row) => ({
-          address: row["Address"],
-          title: row["Title 1"],
-        })),
-        notFound: status404.slice(0, 20).map((row) => row["Address"]),
-      },
-      insights,
-    });
-  } catch (error) {
-    console.error("CSV error:", error.message);
+      if (missingColumns.length > 0) {
+        return res.status(400).json({
+          error: "Missing columns: " + missingColumns.join(", "),
+        });
+      }
 
-    res.status(400).json({
-      error: "Could not read the CSV file. Please check its format.",
-    });
-  }
-});
+      const htmlRows = rows.filter((row) =>
+        (row["Content Type"] || "").toLowerCase().includes("text/html"),
+      );
 
-app.post("/api/analyze", async (req, res) => {
+      const indexableRows = htmlRows.filter(
+        (row) => row["Indexability"] === "Indexable",
+      );
+
+      const missingMeta = indexableRows.filter(
+        (row) => !row["Meta Description 1"],
+      );
+
+      const missingH1 = indexableRows.filter((row) => !row["H1-1"]);
+
+      const titleGroups = {};
+
+      indexableRows.forEach((row) => {
+        const title = (row["Title 1"] || "").trim();
+
+        if (title) {
+          const key = title.toLowerCase();
+          titleGroups[key] ??= [];
+          titleGroups[key].push(row);
+        }
+      });
+
+      const duplicateTitleGroups = Object.values(titleGroups).filter(
+        (group) => group.length > 1,
+      );
+
+      const duplicateTitleUrls = duplicateTitleGroups.flat();
+
+      const status404 = htmlRows.filter(
+        (row) => Number(row["Status Code"]) === 404,
+      );
+
+      const redirects = htmlRows.filter((row) =>
+        [301, 302, 307, 308].includes(Number(row["Status Code"])),
+      );
+
+      const stats = {
+        totalUrls: htmlRows.length,
+        indexableUrls: indexableRows.length,
+        missingMetaCount: missingMeta.length,
+        missingH1Count: missingH1.length,
+        duplicateTitleCount: duplicateTitleUrls.length,
+        duplicateTitleGroups: duplicateTitleGroups.length,
+        notFoundCount: status404.length,
+        redirectCount: redirects.length,
+      };
+
+      const insights = await generateCrawlInsights(stats);
+
+      res.json({
+        stats,
+        issues: {
+          missingMeta: missingMeta.slice(0, 20).map((row) => row["Address"]),
+          missingH1: missingH1.slice(0, 20).map((row) => row["Address"]),
+          duplicateTitles: duplicateTitleUrls.slice(0, 20).map((row) => ({
+            address: row["Address"],
+            title: row["Title 1"],
+          })),
+          notFound: status404.slice(0, 20).map((row) => row["Address"]),
+        },
+        insights,
+      });
+    } catch (error) {
+      console.error("CSV error:", error.message);
+
+      const status = error.status || error.statusCode;
+
+      if (status === 429) {
+        return res.status(429).json({
+          error: "AI usage limit reached. Please try again later.",
+        });
+      }
+
+      res.status(400).json({
+        error: "Could not read the CSV file. Please check its format.",
+      });
+    }
+  },
+);
+
+app.post("/api/analyze", contentAnalysisLimiter, async (req, res) => {
   try {
     const { content, keyword } = req.body;
 
@@ -297,6 +356,14 @@ Return valid JSON without Markdown code fences.
     });
   } catch (error) {
     console.error("AI error:", error.message);
+
+    const status = error.status || error.statusCode;
+
+    if (status === 429) {
+      return res.status(429).json({
+        error: "AI usage limit reached. Please try again later.",
+      });
+    }
 
     res.status(500).json({
       error: "Unable to analyze content. Please try again.",
